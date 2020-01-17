@@ -1,1 +1,41 @@
 ### Hoe maak je een kaart in D3?
+Voor de opdracht had ik eerst een kaart van internet gepakt. Zonder eigenlijk ook maar te weten wat alles doet. Dit was een van de punten die ik voor mijn herkansing moest verbeteren dus ik ben nu weer blanco begonnen. Ik had een filmpje van Curran gevonden over hoe je een kaart maakt in D3. Deze tutorial ben ik gaan volgen. Ik had mee getypt met zijn filmpje en begreep gelijk veel beter wat alles doet en ik merkte dat mijn code die ik eerst had gebruikt veel overbodige poespas bevatte.
+ 
+Mijn eerste idee voor deze opdracht was eerst ook om voor elk object een cirkel te plaatsen op een landkaart. Ik dacht toen dat zoiets heel moeilijk was dus ik zocht een kaart met een soort gelijk idee. Daar was het mis gegaan en nu wil ik dan ook mijn originele idee uitwerken. 
+
+##### Het filmpje van Curran die ik heb gevolgd: https://www.youtube.com/watch?v=Qw6uAg3EO64
+
+- basis code die ik heb geschreven 
+- screenshot van het resultaat
+
+##### NOTE: In een andere wiki ga ik mijn code regel voor regel uitleggen. Wil je dat lezen klik dan hier: CODE LINK WIKI
+
+### Query gebruiken voor deze data visualisatie 
+Voor deze opdracht had ik eerst een andere query gebruikt. Die query haalde alle landen op en berekende hoeveel objecten er onder 1 land vielen. Dat had ik nu niet nodig. Nu wilde ik die objecten juist los hebben. 
+
+##### Oude query zonder PREFIXES
+```
+SELECT ?landLabel (COUNT(?cho) AS ?choCount) WHERE {
+   ?cho dct:spatial ?plaats .
+   ?plaats skos:exactMatch/gn:parentCountry ?land .
+   ?land gn:name ?landLabel .
+  
+} GROUP BY ?landLabel
+ORDER BY DESC(?choCount
+```
+
+##### Nieuwe query zonder PREFIXES 
+```
+SELECT ?lat ?long ?landLabel WHERE {
+ ?svcn skos:exactMatch/wgs84:lat ?lat .
+ ?svcn skos:exactMatch/wgs84:long ?long .
+ ?svcn skos:exactMatch/gn:parentCountry ?land .
+ ?land gn:name ?landLabel .
+```
+In deze query haal ik de lengte en breedte graad op van het object en het bijbehorende land. De lengte en breedte graad het ik nodig zodat D3 weet op welke posities hij cirkels moet maken en het land heb nodig om in een tooltip aan te geven welk land het daadwerkelijk is. Verder heb ik het land ook nodig om voor elk land een aparte kleur aan te geven zodat je op de kaart de grenzen kan zien in de cirkels. 
+
+Verder wilde ik ook nog de images erbij ophalen alleen elke keer als ik dat probeerde kreeg ik errors. Je kan aan een SPARQL query ook een limit aan vast hangen. Dit heb ik niet gedaan omdat ik zoveel mogelijk objecten in de landkaart wilde plotten. Als ik het goed begreep zit er op de query zelf (hoe veel items hij opvraagt) ook een limit en dat is 10.000 en dat vind ik meer dan genoeg. 
+
+### Code functioneel schrijven 
+
+
