@@ -14,7 +14,7 @@ Mijn eerste idee voor deze opdracht was eerst ook om voor elk object een cirkel 
 Voor deze opdracht had ik eerst een andere query gebruikt. Die query haalde alle landen op en berekende hoeveel objecten er onder 1 land vielen. Dat had ik nu niet nodig. Nu wilde ik die objecten juist los hebben. 
 
 ##### Oude query zonder PREFIXES
-```
+```js
 SELECT ?landLabel (COUNT(?cho) AS ?choCount) WHERE {
    ?cho dct:spatial ?plaats .
    ?plaats skos:exactMatch/gn:parentCountry ?land .
@@ -25,7 +25,7 @@ ORDER BY DESC(?choCount
 ```
 
 ##### Nieuwe query zonder PREFIXES 
-```
+```js
 SELECT ?lat ?long ?landLabel WHERE {
  ?svcn skos:exactMatch/wgs84:lat ?lat .
  ?svcn skos:exactMatch/wgs84:long ?long .
@@ -35,6 +35,27 @@ SELECT ?lat ?long ?landLabel WHERE {
 In deze query haal ik de lengte en breedte graad op van het object en het bijbehorende land. De lengte en breedte graad het ik nodig zodat D3 weet op welke posities hij cirkels moet maken en het land heb nodig om in een tooltip aan te geven welk land het daadwerkelijk is. Verder heb ik het land ook nodig om voor elk land een aparte kleur aan te geven zodat je op de kaart de grenzen kan zien in de cirkels. 
 
 Verder wilde ik ook nog de images erbij ophalen alleen elke keer als ik dat probeerde kreeg ik errors. Je kan aan een SPARQL query ook een limit aan vast hangen. Dit heb ik niet gedaan omdat ik zoveel mogelijk objecten in de landkaart wilde plotten. Als ik het goed begreep zit er op de query zelf (hoe veel items hij opvraagt) ook een limit en dat is 10.000 en dat vind ik meer dan genoeg. 
+
+Nu ik mijn query had wilde ik de data plotten op de kaart. Daarvoor moest ik eerst mijn query inladen samen met de enpoint. Dit heb ik zo gedaan: 
+```js
+const query = `PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+	PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+	PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+	PREFIX gn: <http://www.geonames.org/ontology#>
+	PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+	PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+	SELECT ?lat ?long ?landLabel WHERE {
+ 		?svcn skos:exactMatch/wgs84:lat ?lat .
+ 		?svcn skos:exactMatch/wgs84:long ?long .
+ 		?svcn skos:exactMatch/gn:parentCountry ?land .
+ 		?land gn:name ?landLabel .
+}`
+
+const endpoint = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-13/sparql"
+``` 
+Deze manier hadden we geleerd van Laurens en had ik ook de vorige keer gebruikt. 
+
+
 
 ### Code functioneel schrijven 
 
