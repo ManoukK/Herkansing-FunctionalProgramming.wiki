@@ -1,0 +1,1 @@
+### Hier ga ik regel voor regel uitleggen hoe mijn data visualisatie werkt 
