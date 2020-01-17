@@ -55,7 +55,11 @@ const endpoint = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/s
 ``` 
 Deze manier hadden we geleerd van Laurens en had ik ook de vorige keer gebruikt. 
 
+Vervolgens moest ik de array nog een klein beetje opschonen. Alle data die ik binnen kreeg was goed alleen wilde er nog wel voor zorgen dat het makkelijk "aanspreekbaar" was. In de console zag de array er namelijk eerst zo uit: 
+- foto van de console en hoe dat genest zit
 
+Door deze code te schrijven kan je nu veel makkelijker bij de values. Nu is ook de structuur binnen die array iets veranderd en ziet de array er nu zo uit: 
+- foto van huidige array
 
 ### Code functioneel schrijven 
 
