@@ -137,6 +137,32 @@ fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
 ```
 Met map loop ik door de array heen en maak ik van de long en lat nummers. Dit moet omdat JSON eerst alles in strings geeft. Dus je moet het zelf nog omzetten naar nummers. Door result.landLabel.value aan te geven vertel je dat je de value van dat object wilt. Nu als je de value wilt hebben hoef je niet die hele regel op te schrijven maar kan je gewoon result.landLabel doen. Ik gebruik map in plaats van forEach omdat ik een nieuwe array terug wil krijgen met de "schone" data. 
 
+### Locaties tonen op de kaart
+Nu ik de kaart heb en de data wil ik de locaties van de objecten op de kaart laten zien. Dit wilde ik doen met cirkels en moest ik dus het svg vorm circle aanroepen bij selectAll. Cirkels werken anders dan rechthoeken. Cirkels werken met cy en cx. Het is eigenlijk de y en x as van een cirkel maar door de c komt er een boog waardoor het ook daadwerkelijk een cirkel word. Bij cx en cy return ik allebei de long en lat waardes en die worden array item 0 en 1. Je moet bij beide de lat en long returnen zodat het precies de punten weet.Op basis van deze twee index waardes worden de cirkels geplaatst. 
+
+In dit artikel word het een beetje uitgelegd wat cy en cx doen: http://datawanderings.com/2018/10/28/making-a-map-in-d3-js-v-5/
+
+```js
+svg
+  .selectAll('circle')
+  .data(results)
+  .enter()
+  .append('circle')
+  .attr('class', 'circles')
+  .attr('cx', function(d) {
+    return projection([d.long, d.lat])[0]
+  })
+  .attr('cy', function(d) {
+    return projection([d.long, d.lat])[1]
+  })
+  .attr('r', circleSize+'px')
+  .style('fill', 'black')
+```
+
+Nu ziet de wereldkaart er zo uit. Het is nog niet mooi maar dat komt later. 
+
+![Schermafbeelding 2020-01-27 om 12 52 11](https://user-images.githubusercontent.com/45541885/73172679-dc99dd80-4103-11ea-818a-888ac5699982.png)
+
 ### Code functioneel schrijven 
 Om de code functioneel te schrijven heb ik gekeken naar de code van Laurens. Hij had een soortgelijk concept gemaakt en ik wilde weten hoe hij dat functioneel had geschreven. 
 
@@ -227,7 +253,7 @@ function makeWorldMap() {
 }
 ```
 
-Hier word de data uit de database van het museum ingeladen en omgezet. IK maak het hier gelijk al schoon. Met de nieuwe array word daaronder cirkels gemaakt op basis van de long en lat van elk object in de array. Het liefst had ik deze twee gescheiden willen houden alleen zoals ik hierboven al zei lukte dat niet. 
+Hier word de data uit de database van het museum ingeladen en omgezet. IK maak het hier gelijk al schoon. Met de nieuwe array word daaronder cirkels gemaakt op basis van de long en lat van elk object in de array. Het liefst had ik deze twee gescheiden willen houden alleen zoals ik hierboven al zei lukte dat niet. Hier wil ik later nog wel een keer naar kijken want het zou wel mooi zijn als dat lukt. 
 ```js
 function makeCircles() {  
   fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
