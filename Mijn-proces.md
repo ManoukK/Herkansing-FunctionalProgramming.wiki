@@ -1,5 +1,6 @@
-### Hoe maak je een kaart in D3?
 > Hoe de code werkt schrijf ik in een andere wiki
+
+### Hoe maak je een kaart in D3?
 
 Voor de opdracht had ik eerst een kaart van internet gepakt. Zonder eigenlijk ook maar te weten wat alles doet. Dit was een van de punten die ik voor mijn herkansing moest verbeteren dus ik ben nu weer blanco begonnen. Ik had een filmpje van Curran gevonden over hoe je een kaart maakt in D3. Deze tutorial ben ik gaan volgen. Ik had mee getypt met zijn filmpje en begreep gelijk veel beter wat alles doet en ik merkte dat mijn code die ik eerst had gebruikt veel overbodige poespas bevatte.
  
