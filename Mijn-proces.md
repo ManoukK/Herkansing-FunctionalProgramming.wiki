@@ -65,6 +65,8 @@ Nu ziet de wereld kaart er zo uit
 
 ![Schermafbeelding 2020-01-27 om 10 30 31](https://user-images.githubusercontent.com/45541885/73163359-21b41480-40f0-11ea-8beb-3505b9272099.png)
 
+Nu ik de basis wereldkaart heb ga ik aan de slag met de data ophalen.
+
 ### Query gebruiken voor deze data visualisatie 
 Voor deze opdracht had ik eerst een andere query gebruikt. Die query haalde alle landen op en berekende hoeveel objecten er onder 1 land vielen. Dat had ik nu niet nodig. Nu wilde ik die objecten juist los hebben. 
 
