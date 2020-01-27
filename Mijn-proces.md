@@ -324,3 +324,30 @@ Nu ziet mijn wereldkaart er zo uit. Ik vind deze vorm wel heel mooi omdat het ec
 
 ![Schermafbeelding 2020-01-27 om 13 49 18](https://user-images.githubusercontent.com/45541885/73176088-e7f10700-410b-11ea-8010-6179e7876470.png)
 
+#### Kleuren aanpassen
+Vervolgens wilde ik ervoor zorgen dat de kleuren leken op een ruimte foto in de nacht. In css heb ik de fill's en strokes aangepast om dit te laten lijken. 
+
+Op de circles in d3 zelf heb ik de fill op orange gezet
+```js
+.style('fill', 'orange')
+```
+
+en in css heb ik de landen en het water aangepast. In javascript heb ik classes gegeven aan de wereldbol zelf en de landen erin. Deze roep ik hier aan en geef ik styling mee. 
+```css
+.sphere {
+  fill: black;
+  stroke: #00003f;
+}
+
+.country {
+  fill: #000064;
+  stroke: #00003d;
+}
+```
+
+Nu ziet de wereld er zo uit.
+
+![Schermafbeelding 2020-01-27 om 13 55 31](https://user-images.githubusercontent.com/45541885/73176431-b62c7000-410c-11ea-8395-259712826ee6.png)
+
+
+
