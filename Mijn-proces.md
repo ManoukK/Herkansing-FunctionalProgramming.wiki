@@ -366,6 +366,11 @@ function colorPalette() {
    return d3.scaleOrdinal(d3.schemeRdPu[9])
 }
 ```
+Dan, waar de je cirkels maak, zet je de fill op de color zodat de fill elke keer een andere kleur krijgt op basis van land. 
+```js
+.style('fill', d => color(d.countryName))
+```
+
 Ook heb ik een achtergrond foto gezet in css en de kleuren iets aangepast. 
 ```css
 background-image: url(http://getwallpapers.com/wallpaper/full/9/2/2/188915.jpg);
@@ -376,4 +381,42 @@ Nu ziet de wereldkaart er zo uit:
 
 ![Schermafbeelding 2020-01-27 om 14 52 23](https://user-images.githubusercontent.com/45541885/73179954-a9137f00-4114-11ea-9dc4-fdddb35ecc4a.png)
 
+#### Tooltip toevoegen
+De tooltip had ik ook gebruikt in deze opdracht bij de tech track https://vizhub.com/ManoukK/c5757c39fd744066aa64668b02a92785 Die wilde ik hier weer gebruiken om aan te geven wat de land namen zijn. Hier had ik het toen vandaan: https://bl.ocks.org/alandunning/274bf248fd0f362d64674920e85c1eb7
 
+Om de tooltip te maken moet je eerst een variable aanmaken die (in mijn geval) tooltip heet
+```js
+const tooltip = d3.select('body').append('div').attr('class', 'toolTip');
+```
+
+Dan, waar je de circles (of rects) maakt moet je dit stukje code erbij "plakken". Deze code leg ik in mijn andere wiki uitgebreid uit. 
+```js
+		.on('mouseover', function(d){
+			tooltip
+			//zet het in het midden van waar de muis is
+			.style('left', d3.event.pageX + 'px')
+			//de hoogte van waar het boven de muis zweeft gerekend vanaf het midden van de popup
+			.style('top', d3.event.pageY + 'px')
+			//het moet inline block zijn omdat je er zo width, height, margins en paddings aan 
+			//kan geven en het neemt geen ruimte in beslag zoals block dat wel doet. 
+			.style('display', 'block')
+			//tekst in het blokje
+			.html('Country:' + '<br/>' + (d.countryName))
+	})
+		.on('mouseout', function(d){ tooltip.style('display', 'none');});
+	})
+```
+
+Om de tooltip te zien en te gebruiken moet je ook css toepassen. Dit is de standaard code die erbij zit en deze kan je aanpassen op hoe jij het wilt.
+```css
+.toolTip {
+  position: absolute;
+  display: none;
+  min-width: 80px;
+  height: auto;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #6F257F;
+  padding: 8px;
+  text-align: center;
+}
+```
