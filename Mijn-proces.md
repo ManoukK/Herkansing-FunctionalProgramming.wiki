@@ -298,3 +298,29 @@ function makeCircles() {
   })
 }
 ```
+
+### Styling 
+#### De vorm van de wereld aanpassen
+Ik had al eerder in het proces de vorm aangepast van de wereldkaart maar ik wilde nu vertellen hoe ik dat heb gedaan. 
+
+Op deze site vind je heel veel verschillende vormen: https://github.com/d3/d3-geo-projection Hier heb ik er zelf ook een uitgekozen. Het is heel makkelijk om deze aan te passen. 
+Bij import zet je de naam van de map die je wilt inladen. In mijn geval is dat nu geoGilbert
+
+```js
+import { select, 
+        json, 
+        geoPath, 
+        geoGilbert
+       } from 'd3';
+```
+
+Vervolgens geef je aan dat de projection die map moet zijn. Om een kaart te maken moet je dit sowieso doen dus je hoeft alleen nog maar de namen te vervangen van de map die jij wilt gebruiken. 
+
+```js
+const projection = geoGilbert()
+```
+
+Nu ziet mijn wereldkaart er zo uit. Ik vind deze vorm wel heel mooi omdat het echt op de aarde lijkt die je ook op ruimte foto's ziet. 
+
+![Schermafbeelding 2020-01-27 om 13 49 18](https://user-images.githubusercontent.com/45541885/73176088-e7f10700-410b-11ea-8010-6179e7876470.png)
+
