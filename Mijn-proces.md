@@ -138,5 +138,137 @@ fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
 Met map loop ik door de array heen en maak ik van de long en lat nummers. Dit moet omdat JSON eerst alles in strings geeft. Dus je moet het zelf nog omzetten naar nummers. Door result.landLabel.value aan te geven vertel je dat je de value van dat object wilt. Nu als je de value wilt hebben hoef je niet die hele regel op te schrijven maar kan je gewoon result.landLabel doen. Ik gebruik map in plaats van forEach omdat ik een nieuwe array terug wil krijgen met de "schone" data. 
 
 ### Code functioneel schrijven 
+Om de code functioneel te schrijven heb ik gekeken naar de code van Laurens. Hij had een soortgelijk concept gemaakt en ik wilde weten hoe hij dat functioneel had geschreven. 
 
+Ik had alle stukjes code opgedeeld en in functions geschreven. Ik wilde de code waar ik mijn data ophaal ook in een aparte function maar als ik dat probeerde kreeg ik steeds errors. Ik probeerde het op deze manier te doen. 
 
+```js
+function loadData(endpoint, query) {
+fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
+    .then(data => data.json())
+  	.then(json => json.results.bindings)
+    .then(results => {
+    console.log(results)
+    		results.map(result => {
+    			result.lat = Number(result.lat.value)
+    			result.long = Number(result.long.value)
+    			result.countryName = result.landLabel.value
+    		}) 
+	 })
+  .catch(error => {
+            console.log(error)
+        })
+};
+
+loadData(endpoint, query)
+	.then(results => {
+		makeCircles(results)
+	});
+          
+
+function makeCircles(results) {    
+     svg
+	.selectAll('circle')
+	.data(results)
+	.enter()
+	.append('circle')
+	.attr('class', 'circles')
+	.attr('cx', function(d) {
+	return projection([d.long, d.lat])[0]
+	})
+	.attr('cy', function(d) {
+	return projection([d.long, d.lat])[1]
+	})
+	.attr('r', '0px')
+	.attr('r', circleSize+'px')
+	.style('fill', d => color(d.countryName))
+	.on('mouseover', function(d){
+	tooltip
+	//zet het in het midden van waar de muis is
+	.style('left', d3.event.pageX + 'px')
+	//de hoogte van waar het boven de muis zweeft gerekend vanaf het midden van de popup
+	.style('top', d3.event.pageY + 'px')
+	//het moet inline block zijn omdat je er zo width, height, margins en paddings aan 
+	//kan geven en het neemt geen ruimte in beslag zoals block dat wel doet. 
+	.style('display', 'block')
+	//tekst in het blokje
+	.html('Country:' + '<br/>' + (d.countryName))
+	})
+	.on('mouseout', function(d){ tooltip.style('display', 'none');});
+}
+```
+
+Nu heb ik voor bijna elk stukje een function geschreven
+
+Hier geef ik aan dat er een sphere moet komen. De sphere zorgt ervoor dat je de wereldkaart rond ziet. Dit is een kleine standaard waarde. 
+```js
+function setupWorldMap(){
+  svg
+    .append('path')
+    .attr('class', 'sphere')
+    .attr('d', pathGenerator({ type: 'Sphere' }))
+}
+```
+
+Hier maakt ik de wereldkaart van een package die landen en locaties bevat. Dit is de standaard wereldkaart die je ziet. De landen en locaties worden berekend en zo krijg je alles goed te zien. 
+```js
+function makeWorldMap() {
+  d3.json('https://unpkg.com/world-atlas@1.1.4/world/110m.json')
+    .then(data => {
+    const countries = feature(data, data.objects.countries);
+    svg
+      .selectAll('path')
+      .data(countries.features)
+      .enter()
+      .append('path')
+      .attr('class', 'country')
+      .attr('d', pathGenerator)
+  })
+}
+```
+
+Hier word de data uit de database van het museum ingeladen en omgezet. IK maak het hier gelijk al schoon. Met de nieuwe array word daaronder cirkels gemaakt op basis van de long en lat van elk object in de array. Het liefst had ik deze twee gescheiden willen houden alleen zoals ik hierboven al zei lukte dat niet. 
+```js
+function makeCircles() {  
+  fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
+    .then(data => data.json())
+  	.then(json => json.results.bindings)
+    .then(results => {
+    console.log(results)
+    	results.map(result => {
+    		result.lat = Number(result.lat.value)
+    		result.long = Number(result.long.value)
+    		result.countryName = result.landLabel.value
+    }) 
+    
+    svg
+	.selectAll('circle')
+	.data(results)
+	.enter()
+	.append('circle')
+	.attr('class', 'circles')
+	.attr('cx', function(d) {
+	return projection([d.long, d.lat])[0]
+	})
+	.attr('cy', function(d) {
+	return projection([d.long, d.lat])[1]
+	})
+	.attr('r', '0px')
+	.attr('r', circleSize+'px')
+	.style('fill', d => color(d.countryName))
+	.on('mouseover', function(d){
+	tooltip
+	//zet het in het midden van waar de muis is
+	.style('left', d3.event.pageX + 'px')
+	//de hoogte van waar het boven de muis zweeft gerekend vanaf het midden van de popup
+	.style('top', d3.event.pageY + 'px')
+	//het moet inline block zijn omdat je er zo width, height, margins en paddings aan 
+	//kan geven en het neemt geen ruimte in beslag zoals block dat wel doet. 
+	.style('display', 'block')
+	//tekst in het blokje
+	.html('Country:' + '<br/>' + (d.countryName))
+	})
+	.on('mouseout', function(d){ tooltip.style('display', 'none');});
+  })
+}
+```
