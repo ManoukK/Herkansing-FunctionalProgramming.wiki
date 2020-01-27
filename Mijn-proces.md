@@ -420,3 +420,7 @@ Om de tooltip te zien en te gebruiken moet je ook css toepassen. Dit is de stand
   text-align: center;
 }
 ```
+
+Nu heb ik een tooltip!
+
+![Schermafbeelding 2020-01-27 om 15 26 48](https://user-images.githubusercontent.com/45541885/73182522-7e77f500-4119-11ea-893f-bb52cfe8729f.png)
