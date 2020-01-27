@@ -394,9 +394,9 @@ Dan, waar je de circles (of rects) maakt moet je dit stukje code erbij "plakken"
 		.on('mouseover', function(d){
 			tooltip
 			//zet het in het midden van waar de muis is
-			.style('left', d3.event.pageX + 'px')
+			.style('left', d3.event.pageX - 50 + 'px')
 			//de hoogte van waar het boven de muis zweeft gerekend vanaf het midden van de popup
-			.style('top', d3.event.pageY + 'px')
+			.style('top', d3.event.pageY - 70 + 'px')
 			//het moet inline block zijn omdat je er zo width, height, margins en paddings aan 
 			//kan geven en het neemt geen ruimte in beslag zoals block dat wel doet. 
 			.style('display', 'block')
@@ -423,4 +423,4 @@ Om de tooltip te zien en te gebruiken moet je ook css toepassen. Dit is de stand
 
 Nu heb ik een tooltip!
 
-![Schermafbeelding 2020-01-27 om 15 26 48](https://user-images.githubusercontent.com/45541885/73182522-7e77f500-4119-11ea-893f-bb52cfe8729f.png)
+![Schermafbeelding 2020-01-27 om 15 31 14](https://user-images.githubusercontent.com/45541885/73182940-3efdd880-411a-11ea-9d9e-60b8f6106195.png)
