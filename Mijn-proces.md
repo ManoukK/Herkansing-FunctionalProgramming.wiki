@@ -349,5 +349,27 @@ Nu ziet de wereld er zo uit.
 
 ![Schermafbeelding 2020-01-27 om 13 55 31](https://user-images.githubusercontent.com/45541885/73176431-b62c7000-410c-11ea-8395-259712826ee6.png)
 
+#### Elk land een kleur
+Ik wilde nu eigenlijk onderscheid maken tussen de verschillende landen. Dat valt nu nog niet zo op. Ik schreef een stukje code waarmee je kleuren kan inladen. Dit had ik in mijn laatste opdracht van de tech track ook gebruikt en deze code had ik van Laurens. 
+- Hier heb ik het eerder toegepast: https://vizhub.com/ManoukK/c5757c39fd744066aa64668b02a92785
+- Hier had ik de code vandaan toen: https://vizhub.com/Razpudding/b42c2072180348658542212b91614b82
+- Hier heb ik een kleurenpallet uitgekozen: http://bl.ocks.org/mhkeller/10504471
+
+Ik wilde eerst een geel/oranje kleurenpallet voor deze opdracht maar ik kon niks moois vinden dus heb ik gekozen voor roze want die vond ik ook heel erg mooi. 
+
+De [9] zorgt ervoor dat ik 9 hex codes terug krijg. Je kan met deze kleuren palletes kiezen tussen 3 en 9. Dat is het aantal verschillende kleuren die te terug krijgt binnen de schaal.
+
+Dit zijn de regels code:
+```js
+const color = colorPalette();
+function colorPalette() {
+   return d3.scaleOrdinal(d3.schemeRdPu[9])
+}
+```
+Ook heb ik een achtergrond foto gezet in css en de kleuren iets aangepast. 
+
+Nu ziet de wereldkaart er zo uit:
+
+![Schermafbeelding 2020-01-27 om 14 52 23](https://user-images.githubusercontent.com/45541885/73179954-a9137f00-4114-11ea-9dc4-fdddb35ecc4a.png)
 
 
