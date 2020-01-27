@@ -367,6 +367,10 @@ function colorPalette() {
 }
 ```
 Ook heb ik een achtergrond foto gezet in css en de kleuren iets aangepast. 
+```css
+background-image: url(http://getwallpapers.com/wallpaper/full/9/2/2/188915.jpg);
+```
+De foto heb ik van deze site: http://getwallpapers.com/collection/space-4k-wallpaper
 
 Nu ziet de wereldkaart er zo uit:
 
