@@ -1,14 +1,69 @@
 ### Hoe maak je een kaart in D3?
+> Hoe de code werkt schrijf ik in een andere wiki
+
 Voor de opdracht had ik eerst een kaart van internet gepakt. Zonder eigenlijk ook maar te weten wat alles doet. Dit was een van de punten die ik voor mijn herkansing moest verbeteren dus ik ben nu weer blanco begonnen. Ik had een filmpje van Curran gevonden over hoe je een kaart maakt in D3. Deze tutorial ben ik gaan volgen. Ik had mee getypt met zijn filmpje en begreep gelijk veel beter wat alles doet en ik merkte dat mijn code die ik eerst had gebruikt veel overbodige poespas bevatte.
  
 Mijn eerste idee voor deze opdracht was eerst ook om voor elk object een cirkel te plaatsen op een landkaart. Ik dacht toen dat zoiets heel moeilijk was dus ik zocht een kaart met een soort gelijk idee. Daar was het mis gegaan en nu wil ik dan ook mijn originele idee uitwerken. 
 
 ##### Het filmpje van Curran die ik heb gevolgd: https://www.youtube.com/watch?v=Qw6uAg3EO64
 
-- basis code die ik heb geschreven 
-- screenshot van het resultaat
+Dit was de eerste stap om een wereldkaart te maken. 
 
-##### NOTE: In een andere wiki ga ik mijn code regel voor regel uitleggen. Wil je dat lezen klik dan hier: CODE LINK WIKI
+```js
+import { select, 
+        json,
+        geoPath,
+        geoNaturalEarth1
+       } from 'd3';
+
+import { feature } from 'topojson';
+
+const svg = select('svg');
+
+const width = +svg.attr('width');
+const heigth = +svg.attr('heigth');
+
+const projection = geoNaturalEarth1();
+const pathGenerator = geoPath().projection(projection);
+
+json('https://unpkg.com/world-atlas@1.1.4/world/110m.json')
+  .then(data => {
+  	const countries = feature(data, data.objects.countries)
+  	svg
+    	.selectAll('path')
+    	.data(countries.features)
+    	.enter()
+    	.append('path')
+    	.attr('class', 'country')
+    	.attr('d', pathGenerator)
+})
+```
+De wereldkaart zag er zo uit: 
+![Schermafbeelding 2020-01-27 om 09 59 32](https://user-images.githubusercontent.com/45541885/73161585-1eb72500-40ec-11ea-8938-75852943b277.png)
+
+Vervolgens zorgde Curran ervoor dat je de rondingen van de aarde kon zien en dat wilde ik ook toepassen. Je moet het soort kaart wel aanpassen. Ik gebruikte eerst geoMercator en die heb ik vervangen voor geoNaturalEarth1
+
+```js
+svg.append('path')
+   .attr('class', 'sphere')
+   .attr('d', pathGenerator({type: 'Sphere'}));
+```
+
+In css moet je nog wel styling toepassen voor de kleuren. 
+```css
+.sphere {
+ fill: lightblue;
+}
+
+.country {
+  fill: lightgreen;
+  stroke: black;
+  stroke-opacity: 0.5;
+}
+```
+Nu ziet de wereld kaart er zo uit
+
+![Schermafbeelding 2020-01-27 om 10 30 31](https://user-images.githubusercontent.com/45541885/73163359-21b41480-40f0-11ea-8beb-3505b9272099.png)
 
 ### Query gebruiken voor deze data visualisatie 
 Voor deze opdracht had ik eerst een andere query gebruikt. Die query haalde alle landen op en berekende hoeveel objecten er onder 1 land vielen. Dat had ik nu niet nodig. Nu wilde ik die objecten juist los hebben. 
