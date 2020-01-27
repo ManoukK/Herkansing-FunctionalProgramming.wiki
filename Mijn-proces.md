@@ -159,7 +159,7 @@ svg
   .style('fill', 'black')
 ```
 
-Nu ziet de wereldkaart er zo uit. Het is nog niet mooi maar dat komt later. 
+Nu ziet de wereldkaart er zo uit. Het is nog niet mooi maar dat komt later. Ook heb ik de vorm van de wereldkaart aangepast naar geoWagner7. Op deze website heb je heel veel verschillende vormen en ik vond deze wel heel mooi. https://github.com/d3/d3-geo-projection
 
 ![Schermafbeelding 2020-01-27 om 12 52 11](https://user-images.githubusercontent.com/45541885/73172679-dc99dd80-4103-11ea-818a-888ac5699982.png)
 
