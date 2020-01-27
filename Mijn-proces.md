@@ -127,7 +127,7 @@ fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
   .then(data => data.json())
   .then(json => json.results.bindings)
   .then(results => {
-    	results.forEach(result => {
+    	results.map(result => {
         result.lat = Number(result.lat.value)
         result.long = Number(result.long.value)
         result.countryName = result.landLabel.value
@@ -135,7 +135,7 @@ fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
     	console.log(results);
     
 ```
-Met forEach loop ik door de array heen en maak ik van de long en lat nummers. Dit moet omdat JSON eerst alles in strings geeft. Dus je moet het zelf nog omzetten naar nummers. Door result.landLabel.value aan te geven vertel je dat je de value van dat object wilt. Nu als je de value wilt hebben hoef je niet die hele regel op te schrijven maar kan je gewoon result.landLabel doen. 
+Met map loop ik door de array heen en maak ik van de long en lat nummers. Dit moet omdat JSON eerst alles in strings geeft. Dus je moet het zelf nog omzetten naar nummers. Door result.landLabel.value aan te geven vertel je dat je de value van dat object wilt. Nu als je de value wilt hebben hoef je niet die hele regel op te schrijven maar kan je gewoon result.landLabel doen. Ik gebruik map in plaats van forEach omdat ik een nieuwe array terug wil krijgen met de "schone" data. 
 
 ### Code functioneel schrijven 
 
