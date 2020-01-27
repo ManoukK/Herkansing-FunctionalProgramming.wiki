@@ -114,10 +114,12 @@ const endpoint = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/s
 Deze manier hadden we geleerd van Laurens en had ik ook de vorige keer gebruikt. 
 
 Vervolgens moest ik de array nog een klein beetje opschonen. Alle data die ik binnen kreeg was goed alleen wilde er nog wel voor zorgen dat het makkelijk "aanspreekbaar" was. In de console zag de array er namelijk eerst zo uit: 
-- foto van de console en hoe dat genest zit
+
+![Schermafbeelding 2020-01-27 om 11 26 12](https://user-images.githubusercontent.com/45541885/73167564-54620b00-40f8-11ea-8841-8ad820351ee4.png)
 
 Door deze code te schrijven kan je nu veel makkelijker bij de values. Nu is ook de structuur binnen die array iets veranderd en ziet de array er nu zo uit: 
-- foto van huidige array
+
+![Schermafbeelding 2020-01-27 om 10 55 28](https://user-images.githubusercontent.com/45541885/73167580-5d52dc80-40f8-11ea-82e5-a88a11973138.png)
 
 De code die ik daarvoor had geschreven ziet er zo uit:
 ```js
