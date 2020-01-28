@@ -23,3 +23,4 @@ Ook had ik de vorige keer niet echt een documentatie die liet zien wat ik allema
 - Functional programming: https://github.com/ManoukK/functional-programming/wiki/Functional-programming
 - Reflectie: https://github.com/ManoukK/Herkansing-FunctionalProgramming/wiki/Reflectie
 
+Verder ging het data opschonen ook goed de vorige keer. Daar kreeg ik geen feedback op. De link en mijn proces daarvan kan je hier zien: https://github.com/ManoukK/functional-programming/wiki/Data-opschonen
