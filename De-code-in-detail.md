@@ -9,6 +9,7 @@ import { select,
 ```
 Allereerst begin je met het importeren van onderdelen die jij gebruikt in D3.js. Zo weet D3.js wat hij moet hebben uit zijn library. Ik heb in dit geval select, json, geoPath en geoGilbert gebruikt. 
 
+
 ```js
 import { feature } from 'topojson';
 ```
