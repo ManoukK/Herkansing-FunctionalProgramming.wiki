@@ -52,6 +52,15 @@ const pathGenerator = geoPath().projection(projection);
 Volgens maak ik deze twee const's. De bovenste (projection) is de vorm van de wereldkaart. Ik heb de vorm geoGilbert gekozen maar je hebt zo veel andere keuzes. Hier heb je een hele lijst met allerlei vormen: https://github.com/d3/d3-geo-projection Daaronder maak ik de pathGenerator, die zorgt ervoor dat de landen getekend worden in svg. geoPath kijkt naar de vorm van de projection en op basis van die informatie worden de lijnen gemaakt. Na geoPath vermeld ik 2 keer projection. Dit word gedaan omdat ik specifiek heb vermeld dat de projection geoGilbert moet zijn. Omdat het nu een specifieke naam heeft moet ik de huidige projection omzetten naar de specifieke projection(geoGilbert). Hier heb je meer informatie over geoPath().projection(projection) https://github.com/d3/d3-geo
 
 ```js
-const tooltip = d3.select('body').append('div').attr('class', 'toolTip');
+const tooltip = select('body').append('div').attr('class', 'toolTip');
 ```
 Dan maak ik een const aan voor de tooltip. Op deze manier word de tooltip getoond als een div in de body en ik met de class ToolTip, de tooltip makkelijk stylen in css. Als je dit niet aangeeft weet de tooltip niet waar hij zich moet bevinden in de html en krijg je het ook nooit te zien.  
+
+```js
+const color = colorPalette();
+
+function colorPalette() {
+	return scaleOrdinal(schemeRdPu[9])
+};
+```
+Hier word de kleuren palette aangemaakt. In de function return ik een kleuren schaal. Dit moet met scaleOrdinal omdat dit waardes terug geeft die altijd hetzelfde blijven. Dus ze geven elke keer dezelfde waarde terug voor hetzelfde "ding". schemeRdPu is het kleuren palette die ik heb uitgekozen en de 9 die erachter staat, staat voor het aantal kleuren die het moet teruggeven. Deze waarde kan je van 3 tot 9 zetten. Ik wilde de meeste kleuren eruit halen dus ik koos voor 9. Dan maak ik boven de function een const zodat ik de function kan gebruiken. 
