@@ -48,4 +48,9 @@ const projection = geoGilbert();
 
 const pathGenerator = geoPath().projection(projection);
 ```
-Volgens maak ik deze twee const's. De bovenste (projection) is de vorm van de wereldkaart. Ik heb de vorm geoGilbert gekozen maar je hebt zo veel andere keuzes. Hier heb je een hele lijst met allerlei vormen: https://github.com/d3/d3-geo-projection Daaronder maak ik de pathGenerator, die zorgt ervoor dat de landen getekend worden in svg. geoPath kijkt naar de vorm van de projection en op basis van die informatie worden de lijnen gemaakt. Na geoPath vermeld ik 2 keer projection. Dit word gedaan omdat ik specifiek heb vermeld dat de projection geoGilbert moet zijn. Omdat het nu een specifieke naam heeft moet ik de huidige projection omzetten naar de specifieke projection(geoGilbert).  
+Volgens maak ik deze twee const's. De bovenste (projection) is de vorm van de wereldkaart. Ik heb de vorm geoGilbert gekozen maar je hebt zo veel andere keuzes. Hier heb je een hele lijst met allerlei vormen: https://github.com/d3/d3-geo-projection Daaronder maak ik de pathGenerator, die zorgt ervoor dat de landen getekend worden in svg. geoPath kijkt naar de vorm van de projection en op basis van die informatie worden de lijnen gemaakt. Na geoPath vermeld ik 2 keer projection. Dit word gedaan omdat ik specifiek heb vermeld dat de projection geoGilbert moet zijn. Omdat het nu een specifieke naam heeft moet ik de huidige projection omzetten naar de specifieke projection(geoGilbert). Hier heb je meer informatie over geoPath().projection(projection) https://github.com/d3/d3-geo
+
+```js
+const tooltip = d3.select('body').append('div').attr('class', 'toolTip');
+```
+Dan maak ik een const aan voor de tooltip. Op deze manier word de tooltip getoond als een div in de body en ik met de class ToolTip, de tooltip makkelijk stylen in css. Als je dit niet aangeeft weet de tooltip niet waar hij zich moet bevinden in de html en krijg je het ook nooit te zien.  
