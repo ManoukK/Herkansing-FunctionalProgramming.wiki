@@ -116,13 +116,16 @@ Dan zorgt .enter() ervoor dat alles wat nieuw is word toegevoegd. In dit geval b
   });
 };
 ```
-Dan roep ik de path aan en hang ik daar vervolgens een class eraan zodat ik dit in css goed kan stijlen. Dan in de laatste .attr worden de path's getekend door de geojson met de data van topojson. 
+Dan maak ik een path in svg aan en hang ik daar vervolgens een class eraan zodat ik dit in css goed kan stijlen. Dan in de laatste .attr worden de path's getekend door de geojson met de data van topojson. 
 
 ```js
 function makeCircles() {  
   fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
     .then(data => data.json())
   	.then(json => json.results.bindings)
+``` 
+Eerst fetch ik de query. De data word opgehaald uit sparql door de endpoint. De data is een json formaat en in de json zitten de resultaten. Door deze regels code kan ik de dataset aanspreken op results.
+```js
     .then(results => {
     console.log(results)
     		results.map(result => {
@@ -130,13 +133,35 @@ function makeCircles() {
     			result.long = Number(result.long.value)
     			result.countryName = result.landLabel.value
     });
-``` 
-Dit is de laatste function die ik maak. Deze heb ik op gesplitst in twee delen. 
-
-Eerst fetch ik de query. De data word opgehaald uit sparql door de endpoint. De data is een json formaat en in de json zitten de resultaten. 
-
+```
 Vervolgens map ik door de resultaten heen om de values voor later sneller te pakken. Als ik nu bijvoorbeeld long wil dan is het ten eerste een string (json maakt van elke value een string die je later kan omzetten) en om bij de waarde te komen zou ik dit helemaal moeten schrijven: result.long.value. Nu maak ik van de lat en long nummers en kan je er beter bij. Nu hoef je alleen results.long te schrijven. Van de landnamen heb ik gewoon strings nodig dus deze hoef ik niet om te zetten naar nummers. Ik map door de hele array heen om dit allemaal toe te passen. De map zorgt ervoor dat ik een nieuwe array terug krijg die nu schoon is. 
 
 ```js
-
+svg
+.selectAll('circle')
+```
+Dan roep ik de svg en selecteer ik binnen de svg alle cirkels. Deze cirkels zijn er nog niet en die ik ga ik na dat ik ze heb "geselecteerd" aanmaken. 
+```js
+.data(results)
+.enter()
+```
+Dan vertel ik met wat voor data ik wil werken. In dit geval is het de data uit de dataset van het Tropen museum. Hierin zitten alle objecten met long en lat waardes die ik kan plotten op de wereldkaart. Dan zorgt enter ervoor dat alles wat nieuw is, word aangemaakt. In dit geval zijn dat dus alle cirkels. 
+```js
+.append('circle')
+```
+Deze regel zorgt ervoor dat svg weet wat voor vorm het moet maken. In mijn geval is het circle nu maar het kan ook rect(rectangle) zijn of een path zoals ik eerder in mijn code heb gebruikt. 
+```js
+.attr('class', 'circles')
+```
+Aan alle cirkels die worden gemaakt geef ik ze een class mee zodat ik in css ze makkelijk kan stijlen als dat nodig is. 
+```js
+.attr('cx', function(d) {
+  return projection([d.long, d.lat])[0]
+})
+```
+Cirkels werken met ronde hoeken, zodat het een cirkel word. Een normale rectangle heeft een y en x attr. Cirkels werken met cx en cy. Voor cx maak ik een function die de projection met item 0 (eerst item uit de array) teruggeeft. De projection is de kaart met de landen erin. Zo weet D3.js waar op de kaart (de projection) de eerste punten moet zetten. 
+```js
+.attr('cy', function(d) {
+   return projection([d.long, d.lat])[1]
+})
 ```
