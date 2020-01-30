@@ -159,9 +159,43 @@ Aan alle cirkels die worden gemaakt geef ik ze een class mee zodat ik in css ze 
   return projection([d.long, d.lat])[0]
 })
 ```
-Cirkels werken met ronde hoeken, zodat het een cirkel word. Een normale rectangle heeft een y en x attr. Cirkels werken met cx en cy. Voor cx maak ik een function die de projection met item 0 (eerst item uit de array) teruggeeft. De projection is de kaart met de landen erin. Zo weet D3.js waar op de kaart (de projection) de eerste punten moet zetten. 
+Cirkels werken met ronde hoeken, zodat het een cirkel word. Een normale rectangle heeft een y en x attr. Cirkels werken met cx en cy. Voor cx maak ik een function die de projection met item 0 (eerst item uit de array) teruggeeft. De projection is de kaart met de landen erin. Zo weet D3.js waar op de kaart (de projection) de eerste punten moet zetten. De waarde die eruit komt is niet zo zeer de lat en long als hoe wij het kennen op een "echte" kaart maar een berekening van waar het in D3 op de kaart geplot moet worden zodat de locatie kloppen. 
 ```js
 .attr('cy', function(d) {
    return projection([d.long, d.lat])[1]
 })
 ```
+Hetzelfde doe ik dan ook voor cy. Dit geeft ook weer een andere waarde terug zodat het weet waar het op de kaart moet komen te staan. 
+```js
+.attr('r', circleSize+'px')
+```
+Cirkels werken ook met een r. De r staat voor radius wat eigenlijk de grootte van de cirkel is gemeten vanuit het midden. Boven in mijn code had ik gezegd dat de circleSize 2 is. Dus de radius is nu bij mij 2 pixels. 
+```js
+.style('fill', d => color(d.countryName))
+```
+Daarna geef ik alle cirkels een kleur. Dat doe je met style en fill. In svg is fill de vulling van de vorm. Ik loop over alle countryName's heen en geef elk land een kleur met de kleuren function die ik eerder heb uitgelegd. Nu heeft elk land een andere kleur, eigenlijk is dat niet helemaal waar want ik mijn kleuren palette heb ik maar 9 kleuren ter beschikking maar nu kan je wel makkelijk de landen onderscheiden van elkaar. 
+
+Elk object met countryName Nederland is nu bijvoorbeeld licht roze en elk object met countryName Engeland is nu donker roze. 
+
+```js
+.on('mouseover', function(d){
+  tooltip
+```
+Als laatste maak ik een tooltip voor de cirkels. Hierin roep ik ook de tooltip const aan die ik eerder in mijn code heb aangemaakt. 
+```js
+.style('left', d3.event.pageX - 50 + 'px')
+.style('top', d3.event.pageY - 70 + 'px')
+.style('display', 'block')
+```
+Hierin geef ik aan waar de tooltip zich moet bevinden ten opzichte van de muis. 50px vanaf links is het midden van de tooltip en 70px omhoog zorgt ervoor dat de tooltip nog wel dicht bij de muis zit maar niet op de muis zelf komt. Als dat gebeurd gaat de tooltip glitchen. De tooltip moet ook als block element gezien worden. Dat is ook symatisch correct. 
+```js
+.html('Country:' + '<br/>' + (d.countryName))
+```
+Met deze code kan je wat in de tooltip schrijven. Dit word dan een html element als het geactiveerd word. In mijn tooltip heb ik country: (land naam). Om een enter te plaatsen kan je gewoon een break element gebruiken. En om elke keer de goede landnamen te krijgen kan je door de results heen loopen en de countryName terug geven die bij de cirkel hoort. 
+```js
+.on('mouseout', function(d){ 
+   tooltip
+   .style('display', 'none');});
+});
+```
+Als laatst moet je er ook nog voor zorgen dat de tooltip verdwijnt als je er niet meer overheen hovert. Omdat ik eerder heb aangegeven dat de display block is, kan je nu makkelijk aangegeven dat de display nu none word. 
