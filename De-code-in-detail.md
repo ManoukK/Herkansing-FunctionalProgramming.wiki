@@ -87,26 +87,35 @@ Dit is de eerste function die ik aanmaak. Zoals de function het zelf al zegt is 
 ```js
 function makeWorldMap() {
   d3.json('https://unpkg.com/world-atlas@1.1.4/world/110m.json')
-    .then(data => {
-    console.log("data uit de world atlas libary:", data)
+```
+Dit is de tweede function en hierin maak ik daadwerkelijk de wereldkaart. Eerst laad ik een npm package in, dit is de topojson. Dit bevat data van alle landen. Als je ook in de console kijkt zijn het eigenlijk allemaal polygons met waardes ie in D3.js een vorm heeft, het land dus. 
+
+```js
+.then(data => {
     const countries = feature(data, data.objects.countries);
-    console.log(countries);
+```
+Dan maak ik een const die de data en de landen bevat uit de topojson. In de "countries" zitten alle polygons die de landen vormen dus tussen haakjes moet je nog aangeven dat het uit de topojson komt en dat het in data.objects.countries zit. Als je nu countries in de console bekijkt is de array een stuk "kleiner" er zit er minder poespas in omdat je alles behalve de landen hebt uitgefilterd. Feature is de type per item(polygon) in de array. In Geojson, wat dit uiteindelijk word, heeft altijd de type: feature. Helaas word er niet echt uitgelegd waarom dat zo is maar hier heb ik wel gevonden dat het op deze manier moet: https://www.dashingd3js.com/lessons/geojson
+
+```js
     svg
       .selectAll('path')
+```
+Dan roep ik de svg aan en selecteer ik alle path's. Deze zijn er nog niet maar maak ik hieronder wel aan. 
+```js
       .data(countries.features)
+```
+Dan geef ik aan met welke data(set) ik wil gaan werken. Ik ga werken met de data uit topojson (countries.features) en later zorgt geojson ervoor dat de kaart word gemaakt. 
+```js
       .enter()
+```
+Dan zorgt .enter() ervoor dat alles wat nieuw is word toegevoegd. In dit geval betekend dat de path's die worden aangemaakt door topojson en geojson. 
+```js
       .append('path')
       .attr('class', 'country')
       .attr('d', pathGenerator);
   });
 };
 ```
-Dit is de tweede function en hierin maak ik daadwerkelijk de wereldkaart. Eerst laad ik een npm package in, dit is de topojson. Dit bevat data van alle landen. Als je ook in de console kijkt zijn het eigenlijk allemaal polygons met waardes ie in D3.js een vorm heeft, het land dus. 
-
-Dan maak ik een const die de data en de landen bevat uit de topojson. In de "countries" zitten alle polygons die de landen vormen dus tussen haakjes moet je nog aangeven dat het uit de topojson komt en dat het in data.objects.countries zit. Als je nu countries in de console bekijkt is de array een stuk "kleiner" er zit er minder poespas in omdat je alles behalve de landen hebt uitgefilterd. Feature is de type per item(polygon) in de array. In Geojson, wat dit uiteindelijk word, heeft altijd de type: feature. Helaas word er niet echt uitgelegd waarom dat zo is maar hier heb ik wel gevonden dat het op deze manier moet: https://www.dashingd3js.com/lessons/geojson
-
-Dan zorgt .enter() ervoor dat alles wat nieuw is word toegevoegd. In dit geval betekend dat de path's die worden aangemaakt door topojson en geojson. 
-
 Dan roep ik de path aan en hang ik daar vervolgens een class eraan zodat ik dit in css goed kan stijlen. Dan in de laatste .attr worden de path's getekend door de geojson met de data van topojson. 
 
 ```js
