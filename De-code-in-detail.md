@@ -66,3 +66,68 @@ function colorPalette() {
 };
 ```
 Hier word de kleuren palette aangemaakt. In de function return ik een kleuren schaal. Dit moet met scaleOrdinal omdat dit waardes terug geeft die altijd hetzelfde blijven. Dus ze geven elke keer dezelfde waarde terug voor hetzelfde "ding". schemeRdPu is het kleuren palette die ik heb uitgekozen en de 9 die erachter staat, staat voor het aantal kleuren die het moet teruggeven. Deze waarde kan je van 3 tot 9 zetten. Ik wilde de meeste kleuren eruit halen dus ik koos voor 9. Dan maak ik boven de function een const zodat ik de function kan gebruiken. 
+
+```js
+setupWorldMap();
+makeWorldMap();
+makeCircles();
+```
+Dan voordat ik de functions aanmaak roep ik ze daarboven aan. 
+
+```js
+function setupWorldMap(){
+  svg
+    .append('path')
+    .attr('class', 'sphere')
+    .attr('d', pathGenerator({ type: 'Sphere' }));
+};
+```
+Dit is de eerste function die ik aanmaak. Zoals de function het zelf al zegt is dit de setup voor de wereldkaart. soort instellingen. Ik roep de const svg gaan en binnen de svg roep ik de path. De path geef ik een class die sphere heet. Zo kan ik het in css makkelijker stijlen. De laatste regel code had ik uit het filmpje van Curran. Hij kwam er achter dat sphere in de const pathGenerator ervoor zorgt dat je de lijnen om de wereldkaart ziet. Daarvoor moet je wel aangeven dat de type sphere is. 
+
+```js
+function makeWorldMap() {
+  d3.json('https://unpkg.com/world-atlas@1.1.4/world/110m.json')
+    .then(data => {
+    console.log("data uit de world atlas libary:", data)
+    const countries = feature(data, data.objects.countries);
+    console.log(countries);
+    svg
+      .selectAll('path')
+      .data(countries.features)
+      .enter()
+      .append('path')
+      .attr('class', 'country')
+      .attr('d', pathGenerator);
+  });
+};
+```
+Dit is de tweede function en hierin maak ik daadwerkelijk de wereldkaart. Eerst laad ik een npm package in, dit is de topojson. Dit bevat data van alle landen. Als je ook in de console kijkt zijn het eigenlijk allemaal polygons met waardes ie in D3.js een vorm heeft, het land dus. 
+
+Dan maak ik een const die de data en de landen bevat uit de topojson. In de "countries" zitten alle polygons die de landen vormen dus tussen haakjes moet je nog aangeven dat het uit de topojson komt en dat het in data.objects.countries zit. Als je nu countries in de console bekijkt is de array een stuk "kleiner" er zit er minder poespas in omdat je alles behalve de landen hebt uitgefilterd. Feature is de type per item(polygon) in de array. In Geojson, wat dit uiteindelijk word, heeft altijd de type: feature. Helaas word er niet echt uitgelegd waarom dat zo is maar hier heb ik wel gevonden dat het op deze manier moet: https://www.dashingd3js.com/lessons/geojson
+
+Dan zorgt .enter() ervoor dat alles wat nieuw is word toegevoegd. In dit geval betekend dat de path's die worden aangemaakt door topojson en geojson. 
+
+Dan roep ik de path aan en hang ik daar vervolgens een class eraan zodat ik dit in css goed kan stijlen. Dan in de laatste .attr worden de path's getekend door de geojson met de data van topojson. 
+
+```js
+function makeCircles() {  
+  fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
+    .then(data => data.json())
+  	.then(json => json.results.bindings)
+    .then(results => {
+    console.log(results)
+    		results.map(result => {
+    			result.lat = Number(result.lat.value)
+    			result.long = Number(result.long.value)
+    			result.countryName = result.landLabel.value
+    });
+``` 
+Dit is de laatste function die ik maak. Deze heb ik op gesplitst in twee delen. 
+
+Eerst fetch ik de query. De data word opgehaald uit sparql door de endpoint. De data is een json formaat en in de json zitten de resultaten. 
+
+Vervolgens map ik door de resultaten heen om de values voor later sneller te pakken. Als ik nu bijvoorbeeld long wil dan is het ten eerste een string (json maakt van elke value een string die je later kan omzetten) en om bij de waarde te komen zou ik dit helemaal moeten schrijven: result.long.value. Nu maak ik van de lat en long nummers en kan je er beter bij. Nu hoef je alleen results.long te schrijven. Van de landnamen heb ik gewoon strings nodig dus deze hoef ik niet om te zetten naar nummers. Ik map door de hele array heen om dit allemaal toe te passen. De map zorgt ervoor dat ik een nieuwe array terug krijg die nu schoon is. 
+
+```js
+
+```
