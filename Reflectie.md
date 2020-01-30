@@ -1,1 +1,9 @@
-### titel
+Ik heb veel geleerd weer over D3.js. Ik vond het leuk om een wereldkaart te maken omdat ik dat nog niet had gedaan. Wel voor dit vak alleen daar was mijn wereldkaart te moeilijk. Nu heb ik een simpelere gemaakt en ik heb het idee dat ik nu alles goed begrijp. Ik vond het ook leuk om een keer met cirkels te werken en te kijken hoe dat in elkaar zit. Nu weet ik hoe je rectangles maak maar ook cirkels, wat heel anders werkt. 
+
+Het was heel interessant om ook te zien hoe de wereldkaart dan gemaakt word uit code, cijfers en vormen in svg, en hoe dat allemaal samenhangt met elkaar in de code. 
+
+Wat ik lastig vond is toch wel het functional programming. Ik begrijp wel steeds beter hoe het werkt en hoe functions werken maar soms heb ik ook geen idee waarom iets niet doet. Ik wilde bijvoorbeeld het data ophalen en de cirkels maken scheiden in twee verschillende functions. Ik had wat dingen geprobeerd die werkte bij mijn vorige projecten alleen hier werkte het weer niet. Daar wil ik nog wel goed in worden en het begrijpen. 
+
+Ik ben blij dat we met de tech-track werden gestimuleerd om veel documentatie te schrijven. Dit heeft mij nu geholpen om de code te begrijpen maar het was ook makkelijk om bij andere projecten te kijken en weer even te lezen hoe dat zat. De documentatie gaat bij mij nu eigenlijk vanzelf en ik vind het heel fijn om mijn proces bij te houden en ook te zien wat wel werkte en wat niet. 
+
+Dit project vond ik ook heel erg leuk omdat ik echt mijn eigen creativiteit er in kwijt kon. Ik vond het heel leuk om de kleuren en vormen te kiezen en te spelen met wat wel en niet werkt. 
