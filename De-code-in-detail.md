@@ -118,6 +118,7 @@ Dan zorgt .enter() ervoor dat alles wat nieuw is word toegevoegd. In dit geval b
 ```
 Dan maak ik een path in svg aan en hang ik daar vervolgens een class eraan zodat ik dit in css goed kan stijlen. Dan in de laatste .attr worden de path's getekend door de geojson met de data van topojson. 
 
+De d attribute is hoe het pad getekend moet worden. Of "instructies hoe de pen over het papier moet bewegen" https://stackoverflow.com/questions/53351036/what-is-the-meaning-of-attrd-path
 ```js
 function makeCircles() {  
   fetch(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
